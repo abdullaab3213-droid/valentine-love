@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Sarfaraz ❤️</title>
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ff6a88,#ff99ac);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+.page{display:none;height:100vh;justify-content:center;align-items:center;flex-direction:column;}
+.active{display:flex;}
+button{padding:10px 20px;border:none;border-radius:20px;margin:10px;font-size:18px;}
+.yes{background:green;color:white;}
+.no{background:red;color:white;position:relative;}
+.arrow{font-size:40px;cursor:pointer;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="page active" id="pass">
+<h1>Enter Password 💌</h1>
+<input type="password" id="pw">
+<br><br>
+<button onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<div class="page" id="p1">
+<h1>My Love Sarfaraz ❤️</h1>
+<div class="arrow" onclick="next(2)">➡️</div>
+</div>
+
+<div class="page" id="p2">
+<h1>Will you be my Valentine? 💖</h1>
+<button class="yes" onclick="next(3)">YES</button>
+<button class="no" onmouseover="move(this)">NO</button>
+</div>
+
+<div class="page" id="p3">
+<h1>
+You are my peace, my happiness, my forever choice. 💕
+</h1>
+<div class="arrow" onclick="next(4)">➡️</div>
+</div>
+
+<div class="page" id="p4">
+<h1>
+I want loyalty, respect and pure love.  
+I promise to give my 100% always. ❤️
+</h1>
+<div class="arrow" onclick="next(5)">➡️</div>
+</div>
+
+<div class="page" id="p5">
+<h1>Will You Marry Me? 💍</h1>
+<button class="yes" onclick="alert('Sarfaraz ❤️ Forever starts now')">YES</button>
+<button class="no" onmouseover="move(this)">NO</button>
+</div>
+
+<script>
+function unlock(){
+if(document.getElementById("pw").value=="love123"){
+document.getElementById("pass").classList.remove("active");
+document.getElementById("p1").classList.add("active");
+}else{
+alert("Wrong Password 😢");
+}
+}
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+}
+function move(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"vh";
+btn.style.left=Math.random()*80+"vw";
+}
+</script>
+
+</body>
+</html>
